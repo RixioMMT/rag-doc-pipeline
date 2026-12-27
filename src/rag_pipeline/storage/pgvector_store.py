@@ -53,6 +53,7 @@ class PgVectorStore:
             min_size=self._min_pool_size,
             max_size=self._max_pool_size,
             configure=_configure_connection,
+            check=ConnectionPool.check_connection,
             open=True,
         )
 
