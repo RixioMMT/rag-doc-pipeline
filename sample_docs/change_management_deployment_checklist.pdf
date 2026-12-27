@@ -1,0 +1,181 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 7 0 R >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 8 0 R >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 2683 >>
+stream
+BT
+/F2 15 Tf
+50 740 Td
+(Engineering Change-Management & Deployment Checklist) Tj
+/F1 10 Tf
+1 0 0 1 50 716 Tm
+(Document ID: ENG-CHG-008 | Owner: Platform Engineering | Effective: 2026-Q4) Tj
+/F2 11 Tf
+1 0 0 1 50 691 Tm
+(1. Change Categories and Approval Gates) Tj
+/F1 10 Tf
+1 0 0 1 50 673 Tm
+(All production code, schema, and infrastructure changes must be classified prior to deployment:) Tj
+/F1 10 Tf
+1 0 0 1 50 658 Tm
+(- Standard Change: Pre-approved low-risk updates \(dependency patch, config flag, docs\).) Tj
+/F1 10 Tf
+1 0 0 1 50 643 Tm
+(  Requires 1 peer code review and passing automated CI checks \(lint, unit tests, SAST\).) Tj
+/F1 10 Tf
+1 0 0 1 50 628 Tm
+(- Normal Change: New API features, database migrations, or service topology updates.) Tj
+/F1 10 Tf
+1 0 0 1 50 613 Tm
+(  Requires 2 peer reviews \(including 1 Staff/Lead Engineer\) and Change Advisory Board) Tj
+/F1 10 Tf
+1 0 0 1 50 598 Tm
+(  \(CAB\) approval at least 24 hours before the scheduled deployment window.) Tj
+/F1 10 Tf
+1 0 0 1 50 583 Tm
+(- Emergency Change: Urgent fix for an active P1/P2 incident or zero-day vulnerability.) Tj
+/F1 10 Tf
+1 0 0 1 50 568 Tm
+(  Requires Incident Commander approval and retroactive CAB review within 48 hours.) Tj
+/F2 11 Tf
+1 0 0 1 50 543 Tm
+(2. Standard Production Deployment Windows) Tj
+/F1 10 Tf
+1 0 0 1 50 525 Tm
+(- Approved Release Window: Monday through Thursday, 09:00 to 16:00 UTC.) Tj
+/F1 10 Tf
+1 0 0 1 50 510 Tm
+(- Change Freeze Policy: Non-emergency production releases are prohibited on Fridays,) Tj
+/F1 10 Tf
+1 0 0 1 50 495 Tm
+(  weekends, company holidays, and during the final 3 business days of each fiscal quarter.) Tj
+/F1 10 Tf
+1 0 0 1 50 480 Tm
+(- Freeze Exceptions: Require written sign-off from the VP of Engineering.) Tj
+/F2 11 Tf
+1 0 0 1 50 455 Tm
+(3. Pre-Deployment Verification Checklist) Tj
+/F1 10 Tf
+1 0 0 1 50 437 Tm
+(1. Pull request passes ruff linting, unit/integration test suites, and container image scan) Tj
+/F1 10 Tf
+1 0 0 1 50 422 Tm
+(   with zero Critical or High CVEs.) Tj
+/F1 10 Tf
+1 0 0 1 50 407 Tm
+(2. Database migrations are backward-compatible \(expand-and-contract pattern\) so the prior) Tj
+/F1 10 Tf
+1 0 0 1 50 392 Tm
+(   application version can continue serving traffic during a rollback.) Tj
+/F1 10 Tf
+1 0 0 1 50 377 Tm
+(3. Feature flags are configured for incremental exposure and instant kill-switch disablement.) Tj
+/F1 10 Tf
+1 0 0 1 50 362 Tm
+(4. Runbooks, dashboards, and alert thresholds are updated for any new endpoints or queues.) Tj
+/F1 10 Tf
+1 0 0 1 50 347 Tm
+(5. Release tag and changelog reference all linked issue tracker tickets.) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Length 2198 >>
+stream
+BT
+/F2 15 Tf
+50 740 Td
+(Deployment Execution, Canary Rollout & Rollback Policy) Tj
+/F1 10 Tf
+1 0 0 1 50 716 Tm
+(Document ID: ENG-CHG-008 \(Page 2 of 2\)) Tj
+/F2 11 Tf
+1 0 0 1 50 691 Tm
+(4. Progressive Canary Rollout Procedure) Tj
+/F1 10 Tf
+1 0 0 1 50 673 Tm
+(Production deployments use automated progressive delivery rather than big-bang cutovers:) Tj
+/F1 10 Tf
+1 0 0 1 50 658 Tm
+(- Stage 1 \(Canary 5%\): Route 5% of production traffic for 15 minutes. Monitor HTTP 5xx) Tj
+/F1 10 Tf
+1 0 0 1 50 643 Tm
+(  rate, p95 latency, memory utilization, and database connection pool saturation.) Tj
+/F1 10 Tf
+1 0 0 1 50 628 Tm
+(- Stage 2 \(Expansion 25%\): Increase traffic to 25% for 20 minutes after Stage 1 passes.) Tj
+/F1 10 Tf
+1 0 0 1 50 613 Tm
+(- Stage 3 \(Full Rollout 100%\): Promote to 100% only when all SLO checks remain green.) Tj
+/F2 11 Tf
+1 0 0 1 50 588 Tm
+(5. Automated and Manual Rollback Triggers) Tj
+/F1 10 Tf
+1 0 0 1 50 570 Tm
+(Immediately halt rollout and revert to the last known-good container digest if ANY of the) Tj
+/F1 10 Tf
+1 0 0 1 50 555 Tm
+(following thresholds breach during the 60-minute post-release observation window:) Tj
+/F1 10 Tf
+1 0 0 1 50 540 Tm
+(- HTTP 5xx error rate increases by more than 1.0% over the trailing 7-day baseline.) Tj
+/F1 10 Tf
+1 0 0 1 50 525 Tm
+(- Endpoint p95 latency exceeds 2x baseline for 5 consecutive minutes.) Tj
+/F1 10 Tf
+1 0 0 1 50 510 Tm
+(- Readiness probe \(/health\) fails on more than 10% of running container replicas.) Tj
+/F1 10 Tf
+1 0 0 1 50 495 Tm
+(- Database replication lag exceeds 30 seconds or deadlocks spike abnormally.) Tj
+/F2 11 Tf
+1 0 0 1 50 470 Tm
+(6. Post-Deployment Sign-Off) Tj
+/F1 10 Tf
+1 0 0 1 50 452 Tm
+(- Confirm zero elevated error logs in centralized structured logging for 30 minutes.) Tj
+/F1 10 Tf
+1 0 0 1 50 437 Tm
+(- Verify synthetic smoke checks against /health and authenticated core API endpoints.) Tj
+/F1 10 Tf
+1 0 0 1 50 422 Tm
+(- Mark the deployment ticket Complete with container image digest and rollout duration.) Tj
+/F1 10 Tf
+1 0 0 1 50 407 Tm
+(- Retain deployment audit artifacts in CI/CD for a minimum of 12 months for compliance.) Tj
+ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000393 00000 n 
+0000000463 00000 n 
+0000000538 00000 n 
+0000003272 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+5521
+%%EOF
